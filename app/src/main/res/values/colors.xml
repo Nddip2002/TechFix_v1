@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="gray_hint">#9E9E9E</color>
+    <color name="gray_divider">#E0E0E0</color>
+    <color name="gray_text">#757575</color>
+    <color name="bg_screen">#F4F6F8</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="accent_orange">#E89A15</color>
+    <color name="accent_orange_dark">#D97706</color>
+    <color name="input_border">#E2E8F0</color>
+    <color name="checkbox_dark">#0F2A38</color>
+</resources>

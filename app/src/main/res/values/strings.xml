@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">TechFix v1</string>
+
+    <!-- Login screen -->
+    <string name="app_logo_initials">TF</string>
+    <string name="app_title">TechFix</string>
+    <string name="label_email">Email</string>
+    <string name="hint_email">email@example.com</string>
+    <string name="label_password">Password</string>
+    <string name="hint_password">••••••••</string>
+    <string name="action_forgot_password">Forgot Password?</string>
+    <string name="action_log_in">LOG IN</string>
+    <string name="label_or">OR</string>
+    <string name="action_sign_up">SIGN UP</string>
+</resources>
