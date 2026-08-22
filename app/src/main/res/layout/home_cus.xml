@@ -74,100 +74,20 @@
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
-            <!-- Nearest Branch Ticket Card -->
+            <!-- Nearest Branch Map -->
             <LinearLayout
                 android:id="@+id/cardNearestBranch"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="200dp"
                 android:layout_marginBottom="16dp"
                 android:background="@drawable/bg_branch_ticket_card"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="4dp">
 
-                <!-- Branch Info Row -->
-                <LinearLayout
+                <org.maplibre.android.maps.MapView
+                    android:id="@+id/mapNearestBranch"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:contentDescription="Branch Location"
-                        android:src="@drawable/ic_location_pin" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvBranchName"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="TECHFIX — COLOMBO 03"
-                            android:textColor="@color/white"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvBranchAddress"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="No 42, Galle Road · Open until 7:00 PM"
-                            android:textColor="@color/text_muted"
-                            android:textSize="11sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/tvBranchDistance"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_distance_badge"
-                        android:text="2.4 KM"
-                        android:textColor="@color/white"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Dashed Divider -->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginVertical="14dp"
-                    android:background="#244252" />
-
-                <!-- Bottom Branch Actions -->
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:letterSpacing="0.06"
-                        android:text="NEAREST   BRANCH"
-                        android:textColor="@color/text_muted"
-                        android:textSize="10sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvChangeBranch"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:text="CHANGE   \u2192"
-                        android:textColor="@color/accent_orange"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-                </RelativeLayout>
+                    android:layout_height="match_parent" />
             </LinearLayout>
 
             <!-- Action Button (+ NEW REPAIR REQUEST) -->

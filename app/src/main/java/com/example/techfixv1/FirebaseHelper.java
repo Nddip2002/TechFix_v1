@@ -203,6 +203,7 @@ public class FirebaseHelper {
         String password = doc.getString("password");
         String userType = doc.getString("userType");
         Long createdAt = doc.getLong("createdAt");
+        Long lastModified = doc.getLong("lastModified");
 
         User user = new User();
         user.setUserId(userId != null ? userId : java.util.UUID.randomUUID().toString());
@@ -212,6 +213,7 @@ public class FirebaseHelper {
         user.setPassword(password != null ? password : "");
         user.setUserType(userType != null ? userType : User.TYPE_CUSTOMER);
         user.setCreatedAt(createdAt != null ? createdAt : 0);
+        user.setLastModified(lastModified != null ? lastModified : (createdAt != null ? createdAt : 0));
         return user;
     }
 

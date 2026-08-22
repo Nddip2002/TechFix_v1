@@ -18,6 +18,7 @@ public class User {
     private String password;
     private String userType;
     private long createdAt;
+    private long lastModified;
 
     // Required empty constructor for Firebase Firestore deserialization
     public User() {
@@ -31,9 +32,10 @@ public class User {
         this.password = password;
         this.userType = TYPE_CUSTOMER; // default user type
         this.createdAt = System.currentTimeMillis();
+        this.lastModified = this.createdAt;
     }
 
-    public User(String userId, String fullName, String email, String phone, String password, String userType, long createdAt) {
+    public User(String userId, String fullName, String email, String phone, String password, String userType, long createdAt, long lastModified) {
         this.userId = userId;
         this.fullName = fullName;
         this.email = email;
@@ -41,6 +43,7 @@ public class User {
         this.password = password;
         this.userType = (userType != null) ? userType : TYPE_CUSTOMER;
         this.createdAt = createdAt;
+        this.lastModified = lastModified;
     }
 
     public String getUserId() {
@@ -99,6 +102,14 @@ public class User {
         this.createdAt = createdAt;
     }
 
+    public long getLastModified() {
+        return lastModified;
+    }
+
+    public void setLastModified(long lastModified) {
+        this.lastModified = lastModified;
+    }
+
     // Convert to Map for Firestore document saving
     public Map<String, Object> toMap() {
         Map<String, Object> result = new HashMap<>();
@@ -109,6 +120,7 @@ public class User {
         result.put("password", password);
         result.put("userType", userType != null ? userType : TYPE_CUSTOMER);
         result.put("createdAt", createdAt);
+        result.put("lastModified", lastModified);
         return result;
     }
 }

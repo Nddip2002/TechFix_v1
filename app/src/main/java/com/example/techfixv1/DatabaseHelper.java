@@ -14,7 +14,7 @@ import java.util.List;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "TechFix.db";
-    private static final int DATABASE_VERSION = 3;
+    private static final int DATABASE_VERSION = 4;
 
     // Users table
     public static final String TABLE_USERS = "users";
@@ -25,6 +25,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COLUMN_PASSWORD = "password";
     public static final String COLUMN_CREATED_AT = "created_at";
     public static final String COLUMN_USER_TYPE = "user_type";
+    public static final String COLUMN_LAST_MODIFIED = "last_modified";
 
     private static final String CREATE_TABLE_USERS = "CREATE TABLE " + TABLE_USERS + " ("
             + COLUMN_USER_ID + " TEXT PRIMARY KEY, "
@@ -33,7 +34,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             + COLUMN_PHONE + " TEXT NOT NULL, "
             + COLUMN_PASSWORD + " TEXT NOT NULL, "
             + COLUMN_USER_TYPE + " TEXT NOT NULL DEFAULT 'customer', "
-            + COLUMN_CREATED_AT + " INTEGER"
+            + COLUMN_CREATED_AT + " INTEGER, "
+            + COLUMN_LAST_MODIFIED + " INTEGER"
             + ");";
 
     public DatabaseHelper(@Nullable Context context) {
@@ -65,6 +67,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put(COLUMN_PASSWORD, user.getPassword());
         values.put(COLUMN_USER_TYPE, user.getUserType() != null ? user.getUserType() : User.TYPE_CUSTOMER);
         values.put(COLUMN_CREATED_AT, user.getCreatedAt());
+        values.put(COLUMN_LAST_MODIFIED, user.getLastModified());
 
         long result = db.insert(TABLE_USERS, null, values);
         return result != -1;
@@ -88,6 +91,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
         values.put(COLUMN_USER_TYPE, user.getUserType() != null ? user.getUserType() : User.TYPE_CUSTOMER);
         values.put(COLUMN_CREATED_AT, user.getCreatedAt());
+        values.put(COLUMN_LAST_MODIFIED, user.getLastModified());
 
         // Try update first
         int rowsUpdated = db.update(TABLE_USERS, values,
@@ -122,6 +126,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 int passwordIndex = cursor.getColumnIndex(COLUMN_PASSWORD);
                 int userTypeIndex = cursor.getColumnIndex(COLUMN_USER_TYPE);
                 int createdIndex = cursor.getColumnIndex(COLUMN_CREATED_AT);
+                int modifiedIndex = cursor.getColumnIndex(COLUMN_LAST_MODIFIED);
 
                 User user = new User(
                         userIdIndex != -1 ? cursor.getString(userIdIndex) : "",
@@ -130,7 +135,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         phoneIndex != -1 ? cursor.getString(phoneIndex) : "",
                         passwordIndex != -1 ? cursor.getString(passwordIndex) : "",
                         userTypeIndex != -1 ? cursor.getString(userTypeIndex) : User.TYPE_CUSTOMER,
-                        createdIndex != -1 ? cursor.getLong(createdIndex) : 0
+                        createdIndex != -1 ? cursor.getLong(createdIndex) : 0,
+                        modifiedIndex != -1 ? cursor.getLong(modifiedIndex) : 0
                 );
                 users.add(user);
             }
@@ -205,6 +211,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 int passwordIndex = cursor.getColumnIndex(COLUMN_PASSWORD);
                 int userTypeIndex = cursor.getColumnIndex(COLUMN_USER_TYPE);
                 int createdIndex = cursor.getColumnIndex(COLUMN_CREATED_AT);
+                int modifiedIndex = cursor.getColumnIndex(COLUMN_LAST_MODIFIED);
 
                 user = new User(
                         userIdIndex != -1 ? cursor.getString(userIdIndex) : "",
@@ -213,7 +220,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         phoneIndex != -1 ? cursor.getString(phoneIndex) : "",
                         passwordIndex != -1 ? cursor.getString(passwordIndex) : "",
                         userTypeIndex != -1 ? cursor.getString(userTypeIndex) : User.TYPE_CUSTOMER,
-                        createdIndex != -1 ? cursor.getLong(createdIndex) : 0
+                        createdIndex != -1 ? cursor.getLong(createdIndex) : 0,
+                        modifiedIndex != -1 ? cursor.getLong(modifiedIndex) : 0
                 );
             }
             cursor.close();
