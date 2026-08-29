@@ -1,0 +1,11 @@
+## Copy this file to local.properties and update the credentials for your local environment
+# Location of the Android SDK
+sdk.dir=C\:\\Users\\YOUR_USERNAME\\AppData\\Local\\Android\\Sdk
+
+# ImageKit Credentials
+IMAGEKIT_PUBLIC_KEY=your_imagekit_public_key_here
+IMAGEKIT_PRIVATE_KEY=your_imagekit_private_key_here
+
+# PayHere Credentials
+PAYHERE_MERCHANT_ID=1237668
+PAYHERE_MERCHANT_SECRET=your_payhere_merchant_secret_here

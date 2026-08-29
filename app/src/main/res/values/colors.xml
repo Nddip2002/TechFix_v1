@@ -13,4 +13,9 @@
     <color name="accent_orange_dark">#D97706</color>
     <color name="input_border">#E2E8F0</color>
     <color name="checkbox_dark">#0F2A38</color>
+    <color name="navy_header">#162238</color>
+    <color name="purple_primary">#381E72</color>
+    <color name="purple_dark">#2A145A</color>
+    <color name="purple_button">#381E72</color>
+    <color name="purple_button_dark">#2A145A</color>
 </resources>

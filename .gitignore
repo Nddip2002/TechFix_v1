@@ -1,5 +1,6 @@
 *.iml
 .gradle
+local.properties
 /local.properties
 /.idea/caches
 /.idea/libraries
@@ -12,4 +13,9 @@
 /captures
 .externalNativeBuild
 .cxx
-local.properties
+
+# Sensitive JSON and environment files
+google-services.json
+**/google-services.json
+backend/.env
+backend/node_modules/

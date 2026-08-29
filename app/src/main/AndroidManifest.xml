@@ -6,10 +6,19 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
 
     <application
         android:name=".TechFixApplication"
         android:allowBackup="true"
+        android:usesCleartextTraffic="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -20,7 +29,7 @@
         tools:targetApi="31">
 
         <activity
-            android:name=".MainActivity"
+            android:name=".activities.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -30,11 +39,55 @@
         </activity>
 
         <activity
-            android:name=".SignUpActivity"
+            android:name=".activities.SignUpActivity"
             android:exported="false" />
 
         <activity
-            android:name=".CustomerHomeActivity"
+            android:name=".customer.CustomerHomeActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".customer.NewRepairRequestActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".customer.PaymentActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".customer.ReceiptActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".customer.ProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".admin.AdminDashboardActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".admin.ManagerAppointmentsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".admin.AppointmentDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".admin.InventoryManagementActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".customer.CustomerAppointmentsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".technician.TechnicianDashboardActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".technician.TechnicianRepairActivity"
             android:exported="false" />
 
     </application>

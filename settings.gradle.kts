@@ -16,6 +16,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven { url = uri("https://repo.repsy.io/mvn/payhere/payhere-android-sdk") }
+        maven { url = uri("https://jitpack.io") }
     }
 }
 

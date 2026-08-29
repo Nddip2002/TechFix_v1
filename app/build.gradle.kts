@@ -1,11 +1,23 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
 }
 
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(localPropertiesFile.inputStream())
+}
+
 android {
     namespace = "com.example.techfixv1"
     compileSdk = 35
+
+    buildFeatures {
+        buildConfig = true
+    }
 
     defaultConfig {
         applicationId = "com.example.techfixv1"
@@ -15,6 +27,16 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val imgKitPublic = localProperties.getProperty("IMAGEKIT_PUBLIC_KEY") ?: ""
+        val imgKitPrivate = localProperties.getProperty("IMAGEKIT_PRIVATE_KEY") ?: ""
+        val payHereMerchantId = localProperties.getProperty("PAYHERE_MERCHANT_ID") ?: ""
+        val payHereMerchantSecret = localProperties.getProperty("PAYHERE_MERCHANT_SECRET") ?: ""
+
+        buildConfigField("String", "IMAGEKIT_PUBLIC_KEY", "\"$imgKitPublic\"")
+        buildConfigField("String", "IMAGEKIT_PRIVATE_KEY", "\"$imgKitPrivate\"")
+        buildConfigField("String", "PAYHERE_MERCHANT_ID", "\"$payHereMerchantId\"")
+        buildConfigField("String", "PAYHERE_MERCHANT_SECRET", "\"$payHereMerchantSecret\"")
     }
 
     buildTypes {
@@ -29,6 +51,17 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+    sourceSets {
+        getByName("main") {
+            res.srcDirs(
+                "src/main/res",
+                "src/main/res-layouts/activities",
+                "src/main/res-layouts/customer",
+                "src/main/res-layouts/admin",
+                "src/main/res-layouts/technician"
+            )
+        }
     }
 }
 
@@ -50,6 +83,10 @@ dependencies {
     
     // OkHttp for network requests
     implementation("com.squareup.okhttp3:okhttp:4.11.0")
+
+    // PayHere Official Android SDK & Gson
+    implementation("com.github.PayHereDevs:payhere-android-sdk:v3.0.18")
+    implementation("com.google.code.gson:gson:2.10.1")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)

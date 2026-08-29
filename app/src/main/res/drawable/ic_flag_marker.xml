@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Base anchor pin -->
+    <path
+        android:fillColor="#1B2A4A"
+        android:pathData="M16,41a3,3 0,1 0,0.001,0z"/>
+
+    <!-- Flag Pole -->
+    <path
+        android:fillColor="#1B2A4A"
+        android:pathData="M15,6h2v36h-2z"/>
+
+    <!-- Top Pole Finial Ball -->
+    <path
+        android:fillColor="#FF5722"
+        android:pathData="M16,3a3,3 0,1 0,0.001,0z"/>
+
+    <!-- Main Flag Banner -->
+    <path
+        android:fillColor="#FF5722"
+        android:pathData="M17,8 L42,15 L17,22 Z"/>
+
+    <!-- Flag Shadow Accent -->
+    <path
+        android:fillColor="#D84315"
+        android:pathData="M17,15 L42,15 L17,22 Z"/>
+</vector>
