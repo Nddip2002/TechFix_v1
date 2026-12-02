@@ -120,16 +120,6 @@ TechFix_v1/
 ./gradlew assembleDebug
 ```
 
----
-
-## 🔐 Security & Configuration Notes
-
-- **Never commit secrets:** Ensure `app/google-services.json`, `local.properties`, `.env` files, and signing keystores (`*.jks`, `*.keystore`) remain untracked by Git.
-- **API Key Restrictions:** Restrict your Firebase Android API key in the Google Cloud Console to package `com.example.techfixv1` and your signing certificate's SHA-1/SHA-256 fingerprint.
-- **Coursework Scope:** This repository was built as an educational prototype for Mobile Application Development coursework. Before deploying to production, migrate custom SQLite/Firestore password fields to **Firebase Authentication**, enforce per-user **Firestore Security Rules**, and ensure all external API endpoints use `https://`.
-
----
-
 ## 📄 License
 
 Created for educational purposes as part of **Mobile Application Development** coursework.
